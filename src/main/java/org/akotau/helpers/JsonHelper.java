@@ -5,6 +5,14 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 
 public class JsonHelper {
+    public String toJson(Object obj) {
+        try {
+            return new ObjectMapper().writeValueAsString(obj);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to cast object to json string", e);
+        }
+    }
+
     public <T> T to(Class<T> clazz, String data) {
         try {
             return new ObjectMapper().readValue(data, clazz);
