@@ -8,4 +8,5 @@ public class TestMessages {
     public static String fieldsMismatchFound = "Some fields don't match. Check logs for details";
     public static String passwordNotChanged = "Expect password to be changed";
     public static String createdPlayerNotFound = "Created player not found";
+    public static String responseBodyShouldBeEmpty = "Expect response body to be empty";
 }

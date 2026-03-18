@@ -12,8 +12,12 @@ public class PlayerFactory {
     private final RandomStringUtils rndString = RandomStringUtils.secure();
 
     public PlayerCreateRequestDto getValidUserCreateRequestDto() {
+        return getValidPlayerCreateRequestDto(Role.user);
+    }
+
+    public PlayerCreateRequestDto getValidPlayerCreateRequestDto(Role role) {
         var player = new PlayerCreateRequestDto();
-        player.setRole(Role.user.name());
+        player.setRole(role.name());
         player.setAge(rnd.randomInt(SystemConstants.USER_AGE_MIN, SystemConstants.USER_AGE_MAX + 1)); // +1 because of 'exclusive'
         player.setGender(getRandomGender());
         player.setLogin(getUniqueLogin());

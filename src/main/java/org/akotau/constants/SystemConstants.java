@@ -7,6 +7,6 @@ public class SystemConstants {
 
     public static final int PASSWORD_LENGTH_MIN = 7;
     public static final int PASSWORD_LENGTH_MAX = 15;
-    public static final int USER_AGE_MIN = 16;
+    public static final int USER_AGE_MIN = 17;
     public static final int USER_AGE_MAX = 60;
 }

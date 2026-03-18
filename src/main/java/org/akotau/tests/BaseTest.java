@@ -15,7 +15,7 @@ import org.testng.annotations.AfterSuite;
 
 public class BaseTest {
     /* Private */
-    private final Logger log = LoggerFactory.getLogger(BaseTest.class);
+    protected final Logger log = LoggerFactory.getLogger(BaseTest.class);
 
     /* Protected */
     protected TestSettings settings = SpribeConfiguration.getTestSettings();

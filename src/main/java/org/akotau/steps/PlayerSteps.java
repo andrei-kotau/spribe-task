@@ -2,6 +2,7 @@ package org.akotau.steps;
 
 import io.restassured.response.Response;
 import org.akotau.configuration.SpribeConfiguration;
+import org.akotau.enums.Role;
 import org.akotau.factories.PlayerFactory;
 import org.akotau.helpers.SimpleObjectsCompareHelper;
 import org.akotau.rest.PlayerRestClient;
@@ -10,6 +11,7 @@ import org.akotau.rest.dto.response.PlayerCreateResponseDto;
 import org.akotau.rest.dto.response.PlayerGetAllResponseDto;
 import org.akotau.rest.dto.response.PlayerGetByPlayerIdResponseDto;
 import org.akotau.rest.dto.response.PlayerUpdateResponseDto;
+import org.apache.commons.lang3.StringUtils;
 import org.testng.Assert;
 
 import java.util.Set;
@@ -30,7 +32,11 @@ public class PlayerSteps {
     }
 
     public PlayerCreateResponseDto createValidUser(String editorLogin) {
-        var userDto = playerFactory.getValidUserCreateRequestDto();
+        return createValidPlayer(editorLogin, Role.user);
+    }
+
+    public PlayerCreateResponseDto createValidPlayer(String editorLogin, Role role) {
+        var userDto = playerFactory.getValidPlayerCreateRequestDto(role);
         var createResponse = playerClient.create(editorLogin, userDto);
         Assert.assertEquals(createResponse.statusCode(), 200, responseStatusCodeInvalid);
 
@@ -64,6 +70,12 @@ public class PlayerSteps {
         Assert.assertNotNull(createdDto.getLogin(), loginCannotBeNull);
 
         return createdDto;
+    }
+
+    public void verifyPlayerDoesntExist(long playerId) {
+        var getUserByIdResponse = playerClient.getById(playerId);
+        Assert.assertEquals(getUserByIdResponse.statusCode(), 200, responseStatusCodeInvalid);
+        Assert.assertTrue(StringUtils.isEmpty(getUserByIdResponse.body().asString()), responseBodyShouldBeEmpty);
     }
 
     public void getPlayerByIdAndCompareWithExpected(long playerId, Object expected, Set<String> ignoreFields) {

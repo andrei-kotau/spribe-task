@@ -6,7 +6,7 @@
 * Delete Self, but not sure whether this is expected behavior
 TODO:
 * add data-provider for some negative test-cases to show possible options for testing
-* add more logs: test starts, test ends, description for each steps/factory/mapper method etc  
+* add more logs: test starts, test ends, description for each steps/factory/mapper method etc
 
 High:
 /player/create/ endpoint:
@@ -23,11 +23,13 @@ High:
 * it is possible to update user age with negative value (-1 for example)
 * it is possible to update user age with value < 16
 * it is possible to update user age with value > 60
-* supervisor cannot update user's role to 'admin'
+* supervisor cannot change user's role to 'admin' and admin's role to 'user'
 * all issues related to gender and password that exist in /player/create endpoint
 
 /player/get/all endpoint:
 * doesn't return 'role' field for players in response, 'role' should be returned according to swagger. 'login' also absent, but it is not mentioned in swagger. And also I see 'password' field is missing from many responses, this might be done because of security reasons.
+
+Role-management:
 
 Medium:
 * /player/create/ endpoint uses GET method, when it is better to use POST
@@ -51,6 +53,9 @@ Minor:
   "age": null,
   "role": null
   }
+* when user tries to create another user or admin - server returns 403. when user tries to create supervisor - server returns 400. Feels like it should be 403 as well.
+* when player doesn't exist in database /player/get returns 200 ok with empty player fields inside. 404 status code could be more convenient
+* 400 errors on creating/updating players doesn't show any meaningful message, to understand what went wrong
 
 List of test scenarios in each of test .java file is added only for convenience, as we don't have Test Management system
 like Jira Zephyr or TestRail or anything similar to store test cases. These lists can be deleted in the future
