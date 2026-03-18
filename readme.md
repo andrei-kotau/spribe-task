@@ -27,7 +27,7 @@ High:
 * all issues related to gender and password that exist in /player/create endpoint
 
 /player/get/all endpoint:
-* doesn't return 'role' field for players in response
+* doesn't return 'role' field for players in response, 'role' should be returned according to swagger. 'login' also absent, but it is not mentioned in swagger. And also I see 'password' field is missing from many responses, this might be done because of security reasons.
 
 Medium:
 * /player/create/ endpoint uses GET method, when it is better to use POST
