@@ -1,16 +1,18 @@
 package org.akotau.steps;
 
+import io.restassured.response.Response;
 import org.akotau.configuration.SpribeConfiguration;
 import org.akotau.helpers.SimpleObjectsCompareHelper;
 import org.akotau.rest.PlayerRestClient;
+import org.akotau.rest.dto.response.PlayerCreateResponseDto;
 import org.akotau.rest.dto.response.PlayerGetAllResponseDto;
 import org.akotau.rest.dto.response.PlayerGetByPlayerIdResponseDto;
 import org.testng.Assert;
 
 import java.util.Set;
 
-import static org.akotau.constants.TestMessages.fieldsMismatchFound;
-import static org.akotau.constants.TestMessages.responseStatusCodeInvalid;
+import static org.akotau.constants.TestMessages.*;
+import static org.akotau.constants.TestMessages.loginCannotBeNull;
 
 public class PlayerSteps {
     private final PlayerRestClient playerClient;
@@ -20,6 +22,16 @@ public class PlayerSteps {
         var baseUrl = SpribeConfiguration.getTestSettings().getBaseUrl();
         playerClient = new PlayerRestClient(baseUrl);
         comparator = new SimpleObjectsCompareHelper();
+    }
+
+    public PlayerCreateResponseDto verifyPositivePlayerCreateResponse(Response createResponse) {
+        Assert.assertEquals(createResponse.statusCode(), 200, responseStatusCodeInvalid);
+
+        var createdDto = createResponse.as(PlayerCreateResponseDto.class);
+        Assert.assertNotNull(createdDto.getId(), idCannotBeNull);
+        Assert.assertNotNull(createdDto.getLogin(), loginCannotBeNull);
+
+        return createdDto;
     }
 
     public void getPlayerByIdAndCompareWithExpected(long playerId, Object expected, Set<String> ignoreFields) {

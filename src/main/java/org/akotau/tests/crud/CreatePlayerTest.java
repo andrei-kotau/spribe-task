@@ -5,8 +5,6 @@ import org.akotau.enums.Gender;
 import org.akotau.factories.PlayerFactory;
 import org.akotau.helpers.SimpleObjectsCompareHelper;
 import org.akotau.rest.PlayerRestClient;
-import org.akotau.rest.dto.response.PlayerCreateResponseDto;
-import org.akotau.rest.dto.response.PlayerGetByPlayerIdResponseDto;
 import org.akotau.steps.PlayerSteps;
 import org.akotau.tests.BaseTest;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -39,7 +37,6 @@ public class CreatePlayerTest extends BaseTest {
     private final PlayerRestClient playerClient = new PlayerRestClient(settings.getBaseUrl());
     private final PlayerFactory playerFactory = new PlayerFactory();
     private final RandomStringUtils randomString = RandomStringUtils.secure();
-    private final SimpleObjectsCompareHelper comparator = new SimpleObjectsCompareHelper();
 
     @Test
     public void createUserWithMaleGender() {
@@ -47,11 +44,7 @@ public class CreatePlayerTest extends BaseTest {
         userDto.setGender(Gender.male.name());
 
         var createResponse = playerClient.create(superLogin, userDto);
-        Assert.assertEquals(createResponse.statusCode(), 200, responseStatusCodeInvalid);
-
-        var createdDto = createResponse.as(PlayerCreateResponseDto.class);
-        Assert.assertNotNull(createdDto.getId(), idCannotBeNull);
-        Assert.assertNotNull(createdDto.getLogin(), loginCannotBeNull);
+        var createdDto = playerSteps.verifyPositivePlayerCreateResponse(createResponse);
 
         playerSteps.getPlayerByIdAndCompareWithExpected(createdDto.getId(), userDto, Set.of("id"));
     }
@@ -62,11 +55,7 @@ public class CreatePlayerTest extends BaseTest {
         userDto.setGender(Gender.female.name());
 
         var createResponse = playerClient.create(superLogin, userDto);
-        Assert.assertEquals(createResponse.statusCode(), 200, responseStatusCodeInvalid);
-
-        var createdDto = createResponse.as(PlayerCreateResponseDto.class);
-        Assert.assertNotNull(createdDto.getId(), idCannotBeNull);
-        Assert.assertNotNull(createdDto.getLogin(), loginCannotBeNull);
+        var createdDto = playerSteps.verifyPositivePlayerCreateResponse(createResponse);
 
         playerSteps.getPlayerByIdAndCompareWithExpected(createdDto.getId(), userDto, Set.of("id"));
     }
@@ -92,7 +81,7 @@ public class CreatePlayerTest extends BaseTest {
     @Test
     public void cannotCreateUserWithAgeLessThan16() {
         var userDto = playerFactory.getValidUserCreateRequestDto();
-        userDto.setAge(15);
+        userDto.setAge(SystemConstants.USER_AGE_MIN - 1);
 
         var createResponse = playerClient.create(superLogin, userDto);
         Assert.assertEquals(createResponse.statusCode(), 400, responseStatusCodeInvalid);
@@ -101,7 +90,7 @@ public class CreatePlayerTest extends BaseTest {
     @Test
     public void cannotCreateUserWithAgeMoreThan60() {
         var userDto = playerFactory.getValidUserCreateRequestDto();
-        userDto.setAge(61);
+        userDto.setAge(SystemConstants.USER_AGE_MAX + 1);
 
         var createResponse = playerClient.create(superLogin, userDto);
         Assert.assertEquals(createResponse.statusCode(), 400, responseStatusCodeInvalid);
@@ -127,10 +116,7 @@ public class CreatePlayerTest extends BaseTest {
         user2Dto.setScreenName(sameScreenName);
 
         var user1CreateResponse = playerClient.create(superLogin, user1Dto);
-        Assert.assertEquals(user1CreateResponse.statusCode(), 200, responseStatusCodeInvalid);
-        var createdDto = user1CreateResponse.as(PlayerCreateResponseDto.class);
-        Assert.assertNotNull(createdDto.getId(), idCannotBeNull);
-        Assert.assertNotNull(createdDto.getLogin(), loginCannotBeNull);
+        playerSteps.verifyPositivePlayerCreateResponse(user1CreateResponse);
 
         var user2CreateResponse = playerClient.create(superLogin, user2Dto);
         Assert.assertEquals(user2CreateResponse.statusCode(), 400, responseStatusCodeInvalid);
@@ -147,10 +133,7 @@ public class CreatePlayerTest extends BaseTest {
         user2Dto.setLogin(sameLogin);
 
         var user1CreateResponse = playerClient.create(superLogin, user1Dto);
-        Assert.assertEquals(user1CreateResponse.statusCode(), 200, responseStatusCodeInvalid);
-        var createdDto = user1CreateResponse.as(PlayerCreateResponseDto.class);
-        Assert.assertNotNull(createdDto.getId(), idCannotBeNull);
-        Assert.assertNotNull(createdDto.getLogin(), loginCannotBeNull);
+        playerSteps.verifyPositivePlayerCreateResponse(user1CreateResponse);
 
         var user2CreateResponse = playerClient.create(superLogin, user2Dto);
         Assert.assertEquals(user2CreateResponse.statusCode(), 400, responseStatusCodeInvalid);
@@ -190,7 +173,7 @@ public class CreatePlayerTest extends BaseTest {
     @Test
     public void cannotCreateUserWithPasswordLessThan7Letters() {
         var userDto = playerFactory.getValidUserCreateRequestDto();
-        userDto.setPassword(randomString.nextAlphabetic(6));
+        userDto.setPassword(randomString.nextAlphabetic(SystemConstants.PASSWORD_LENGTH_MIN - 1));
 
         var createResponse = playerClient.create(superLogin, userDto);
         Assert.assertEquals(createResponse.statusCode(), 400, responseStatusCodeInvalid);
@@ -199,7 +182,7 @@ public class CreatePlayerTest extends BaseTest {
     @Test
     public void cannotCreateUserWithPasswordMoreThan15Letters() {
         var userDto = playerFactory.getValidUserCreateRequestDto();
-        userDto.setPassword(randomString.nextAlphabetic(16));
+        userDto.setPassword(randomString.nextAlphabetic(SystemConstants.PASSWORD_LENGTH_MAX + 1));
 
         var createResponse = playerClient.create(superLogin, userDto);
         Assert.assertEquals(createResponse.statusCode(), 400, responseStatusCodeInvalid);

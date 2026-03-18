@@ -27,12 +27,12 @@ public class BaseTest {
     public void suiteTearDown() {
         log.info("Starting - suiteTearDown..");
         // todo: uncomment on final commit
-//        try {
-//            playerSteps.deleteAllPlayersByScreenNamePrefix(superLogin,
-//                    Constants.AUTOMATION_USERS_SCREEN_NAME_PREFIX);
-//        } catch (Exception e) {
-//            log.error("Unable to cleanup users properly", e);
-//        }
+        try {
+            playerSteps.deleteAllPlayersByScreenNamePrefix(superLogin,
+                    SystemConstants.AUTOMATION_USERS_SCREEN_NAME_PREFIX);
+        } catch (Exception e) {
+            log.error("Unable to cleanup users properly", e);
+        }
         log.info("Finished - suiteTearDown.");
     }
 }
