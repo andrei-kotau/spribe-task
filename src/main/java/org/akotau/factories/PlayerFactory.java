@@ -18,7 +18,7 @@ public class PlayerFactory {
         player.setGender(getRandomGender());
         player.setLogin(getUniqueLogin());
         player.setScreenName(getUniqueScreenName());
-        player.setPassword(getPassword());
+        player.setPassword(getValidPassword());
         return player;
     }
 
@@ -36,8 +36,16 @@ public class PlayerFactory {
                 rndString.nextAlphanumeric(6));
     }
 
-    public String getPassword() {
+    public String getValidPassword() {
         return rndString.nextAlphanumeric(
                 rnd.randomInt(SystemConstants.PASSWORD_LENGTH_MIN, SystemConstants.PASSWORD_LENGTH_MAX + 1));
+    }
+
+    public int getValidAge() {
+        return rnd.randomInt(SystemConstants.USER_AGE_MIN, SystemConstants.USER_AGE_MAX + 1);
+    }
+
+    public String getOppositeRoleBetweenAdminAndUser(String initialRole) {
+        return initialRole.equalsIgnoreCase(Role.user.name()) ? Role.admin.name() : Role.user.name();
     }
 }

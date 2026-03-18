@@ -4,23 +4,35 @@
 * as tests can run in prod, it is good to cleanup all users created during the test
 * I don't see any restrictions in requirements so in my tests Admin can
 * Delete Self, but not sure whether this is expected behavior
+TODO:
+* add data-provider for some negative test-cases to show possible options for testing
+* add more logs: test starts, test ends, description for each steps/factory/mapper method etc  
 
 High:
 /player/create/ endpoint:
-
 * it is possible to set any gender (not only male or female)
 * it is possible to create 2 users with same screen name
   Requirements says that ‘password’ must contain latin letters AND numbers  (min 7 max 15 characters), but:
 * it is possible to create password with numbers ONLY
 * it is possible to create password with numbers ONLY
 * it is possible to create password with non-latin letters
-* it is possible to create password with <=6 letters
-* it is possible to create password with 16+ letters
-* 
+* it is possible to create password with <7 letters
+* it is possible to create password with >15 letters
+
+/player/update/{editor}/{id} endpoint:
+* it is possible to update user age with negative value (-1 for example)
+* it is possible to update user age with value < 16
+* it is possible to update user age with value > 60
+* supervisor cannot update user's role to 'admin'
+* all issues related to gender and password that exist in /player/create endpoint
+
+/player/get/all endpoint:
+* doesn't return 'role' field for players in response
+
 Medium:
 * /player/create/ endpoint uses GET method, when it is better to use POST
-* password - in /player/create/ endpoint is optional, better to change it to mandatory
-* it is possible to call /player/get without authentication. Any user can get info about any person by id. 'editor' can
+* password - in /player/create/ endpoint is optional in swagger, better to change it to mandatory
+* it is possible to call /player/get without authorization. Any user can get info about any person by id. 'editor' can
   be added in query parameter to fix that
 
 Minor:

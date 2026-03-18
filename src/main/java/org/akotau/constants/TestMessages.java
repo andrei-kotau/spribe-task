@@ -5,5 +5,6 @@ public class TestMessages {
     public static String responseStatusCodeInvalid = "Invalid response status code";
     public static String idCannotBeNull = "Id field cannot be null";
     public static String loginCannotBeNull = "Login field cannot be null";
-    public static String fieldsMismatchFound = "Some fields don't match. Check logs for details.";
+    public static String fieldsMismatchFound = "Some fields don't match. Check logs for details";
+    public static String passwordNotChanged = "Expect password to be changed";
 }

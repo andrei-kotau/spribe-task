@@ -27,8 +27,8 @@ public class SimpleObjectsCompareHelper {
         Map<String, Field> expectedFields = getAllFieldsMap(expected.getClass());
         Map<String, Field> actualFields = getAllFieldsMap(actual.getClass());
 
-        Set<String> allFields = expectedFields.size() > actualFields.size() ?
-                expectedFields.keySet() : actualFields.keySet();
+        Set<String> allFields = new HashSet<>(expectedFields.keySet());
+        allFields.addAll(actualFields.keySet());
 
         for (String fieldName : allFields) {
             if (ignoredFields.contains(fieldName)) {

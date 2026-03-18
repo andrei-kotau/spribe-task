@@ -2,11 +2,14 @@ package org.akotau.steps;
 
 import io.restassured.response.Response;
 import org.akotau.configuration.SpribeConfiguration;
+import org.akotau.factories.PlayerFactory;
 import org.akotau.helpers.SimpleObjectsCompareHelper;
 import org.akotau.rest.PlayerRestClient;
+import org.akotau.rest.dto.request.PlayerUpdateRequestDto;
 import org.akotau.rest.dto.response.PlayerCreateResponseDto;
 import org.akotau.rest.dto.response.PlayerGetAllResponseDto;
 import org.akotau.rest.dto.response.PlayerGetByPlayerIdResponseDto;
+import org.akotau.rest.dto.response.PlayerUpdateResponseDto;
 import org.testng.Assert;
 
 import java.util.Set;
@@ -17,14 +20,43 @@ import static org.akotau.constants.TestMessages.loginCannotBeNull;
 public class PlayerSteps {
     private final PlayerRestClient playerClient;
     private final SimpleObjectsCompareHelper comparator;
+    private final PlayerFactory playerFactory;
 
     public PlayerSteps() {
         var baseUrl = SpribeConfiguration.getTestSettings().getBaseUrl();
         playerClient = new PlayerRestClient(baseUrl);
         comparator = new SimpleObjectsCompareHelper();
+        playerFactory = new PlayerFactory();
     }
 
-    public PlayerCreateResponseDto verifyPositivePlayerCreateResponse(Response createResponse) {
+    public PlayerCreateResponseDto createValidUser(String editorLogin) {
+        var userDto = playerFactory.getValidUserCreateRequestDto();
+        var createResponse = playerClient.create(editorLogin, userDto);
+        Assert.assertEquals(createResponse.statusCode(), 200, responseStatusCodeInvalid);
+
+        var createdUser = createResponse.as(PlayerCreateResponseDto.class);
+        createdUser.setAge(userDto.getAge());
+        createdUser.setGender(userDto.getGender());
+        createdUser.setPassword(userDto.getPassword());
+        createdUser.setRole(userDto.getRole());
+        createdUser.setScreenName(userDto.getScreenName());
+
+        return createdUser;
+    }
+
+    public PlayerUpdateResponseDto verifyPlayerUpdatedSuccessfully(PlayerUpdateRequestDto submittedRequestDto,
+                                                                   Response updateResponse,
+                                                                   Set<String> ignoredFields) {
+        Assert.assertEquals(updateResponse.statusCode(), 200, responseStatusCodeInvalid);
+
+        var updateResponseDto = updateResponse.as(PlayerUpdateResponseDto.class);
+        Assert.assertTrue(comparator.compare(submittedRequestDto, updateResponseDto, ignoredFields),
+                fieldsMismatchFound);
+
+        return updateResponseDto;
+    }
+
+    public PlayerCreateResponseDto verifyPlayerCreatedSuccessfully(Response createResponse) {
         Assert.assertEquals(createResponse.statusCode(), 200, responseStatusCodeInvalid);
 
         var createdDto = createResponse.as(PlayerCreateResponseDto.class);
