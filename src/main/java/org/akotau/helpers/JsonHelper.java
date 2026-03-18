@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 
 public class JsonHelper {
+
     public String toJson(Object obj) {
         try {
             return new ObjectMapper().writeValueAsString(obj);

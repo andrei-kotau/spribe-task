@@ -2,18 +2,18 @@ package org.akotau.tests.role;
 
 public class SupervisorRoleTest {
     /*
-     * SupervisorCreatesUser
-     * SupervisorCreatesAdmin
-     * SupervisorCreatesSupervisor ?
+     * supervisorCreatesUser
+     * supervisorCreatesAdmin
+     * supervisorCreatesSupervisor ?
      *
-     * SupervisorUpdatesAnotherSupervisor ? self or any supervisor?
-     * SupervisorUpdatesSelf
-     * SupervisorUpdatesAdmin
-     * SupervisorUpdatesUser
+     * supervisorUpdatesAnotherSupervisor ? self or any supervisor?
+     * supervisorUpdatesSelf
+     * supervisorUpdatesAdmin
+     * supervisorUpdatesUser
      *
-     * SupervisorDeletesUser
-     * SupervisorDeletesAdmin
-     * SupervisorCannotDeleteAnotherSupervisor
-     * SupervisorCannotDeleteSelf
+     * supervisorDeletesUser
+     * supervisorDeletesAdmin
+     * supervisorCannotDeleteAnotherSupervisor
+     * supervisorCannotDeleteSelf
      */
 }

@@ -1,12 +1,13 @@
 package org.akotau.rest.dto.response;
 
 public class PlayerGetByPlayerIdResponseDto {
-    private int age;
-    private long id;
+    private Integer age;
+    private Long id;
     private String gender;
     private String login;
     private String password;
     private String role;
+    private String screenName;
 
     public String getScreenName() {
         return screenName;
@@ -48,21 +49,19 @@ public class PlayerGetByPlayerIdResponseDto {
         this.gender = gender;
     }
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
-
-    private String screenName;
 }

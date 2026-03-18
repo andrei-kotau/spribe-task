@@ -3,22 +3,22 @@ package org.akotau.tests.crud;
 
 public class UpdatePlayerTest {
     /*
-     * CannotUpdateUserWithNegativeAge
-     * CannotUpdateUserWithAgeLessThan16
-     * CannotUpdateUserWithAgeMoreThan60
-     * CannotUpdateTwoUsersWithSameScreenName
-     * CannotUpdateTwoUsersWithSameLogin
-     * CannotUpdateUserWithPasswordLessThan7Letters
-     * CannotUpdateUserWithPasswordLessThan7LettersAndNumbers
-     * CannotUpdateUserWithPasswordMoreThan15Letters
-     * CannotUpdateUserWithPasswordMoreThan15LettersAndNumbers
-     * CannotUpdateUserWithPasswordAsNumbersOnly
-     * CannotUpdateUserWithPasswordAsLettersOnly
-     * CannotUpdateUserWithPasswordContainsNonLatinLetters
-     * UpdateFemaleUserWithMaleGender
-     * UpdateMaleUserWithFemaleGender
-     * CannotUpdateUserWithRandomGender
-     * CannotUpdateUserWithRandomRole
+     * cannotUpdateUserWithNegativeAge
+     * cannotUpdateUserWithAgeLessThan16
+     * cannotUpdateUserWithAgeMoreThan60
+     * cannotUpdateTwoUsersWithSameScreenName
+     * cannotUpdateTwoUsersWithSameLogin
+     * cannotUpdateUserWithPasswordLessThan7Letters
+     * cannotUpdateUserWithPasswordLessThan7LettersAndNumbers
+     * cannotUpdateUserWithPasswordMoreThan15Letters
+     * cannotUpdateUserWithPasswordMoreThan15LettersAndNumbers
+     * cannotUpdateUserWithPasswordAsNumbersOnly
+     * cannotUpdateUserWithPasswordAsLettersOnly
+     * cannotUpdateUserWithPasswordContainsNonLatinLetters
+     * updateFemaleUserWithMaleGender
+     * updateMaleUserWithFemaleGender
+     * cannotUpdateUserWithRandomGender
+     * cannotUpdateUserWithRandomRole
      */
 
 

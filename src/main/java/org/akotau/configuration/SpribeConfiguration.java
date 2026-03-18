@@ -30,7 +30,7 @@ public class SpribeConfiguration {
          * 2. Find name of the property in environment variables, for example we run tests
          * using terminal: mvn clean test -DsuiteXmlFile=testng.xml -DbaseUrl=http://alternative-url.com/
          * 3. If found - then replace 'baseUrl' with 'alternative-url'
-         * 4. This approach allows us to override ANY configuration property in runtime
+         * 4. This approach allows us to override any configuration property in runtime
          */
     }
 

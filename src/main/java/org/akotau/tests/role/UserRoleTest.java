@@ -2,18 +2,18 @@ package org.akotau.tests.role;
 
 public class UserRoleTest {
     /*
-     * UserCannotCreateAdmin
-     * UserCannotCreateSupervisor
-     * UserCannotCreateUser
+     * userCannotCreateAdmin
+     * userCannotCreateSupervisor
+     * userCannotCreateUser
      *
-     * UserUpdatesSelf
-     * UserCannotUpdateAdmin
-     * UserCannotUpdateSupervisor
+     * userUpdatesSelf
+     * userCannotUpdateAdmin
+     * userCannotUpdateSupervisor
      *
-     * UserCannotDeleteAdmin
-     * UserCannotDeleteSupervisor
-     * UserCannotDeleteAnotherUser
-     * UserCannotDeleteSelf
+     * userCannotDeleteAdmin
+     * userCannotDeleteSupervisor
+     * userCannotDeleteAnotherUser
+     * userCannotDeleteSelf
      */
 
 

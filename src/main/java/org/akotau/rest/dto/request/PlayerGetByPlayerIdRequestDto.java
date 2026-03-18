@@ -1,5 +1,13 @@
 package org.akotau.rest.dto.request;
 
 public class PlayerGetByPlayerIdRequestDto {
-    private Long playerId;
+    private long playerId;
+
+    public long getPlayerId() {
+        return playerId;
+    }
+
+    public void setPlayerId(long playerId) {
+        this.playerId = playerId;
+    }
 }

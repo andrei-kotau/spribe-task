@@ -1,8 +1,45 @@
-     * -- Other --
-     * Authentication (try to get 403 for some endpoints)
-     *
-     * - Плохие респонс коды в апи-сообщениях
-     * - player/get/all не возвращает role
-     * - as tests can run in prod, it is good to cleanup all users created during the test
-     * - I don't see any restrictions in requirements so in my tests Admin can
-     * Delete Self, but not sure whether this is expected behavior
+* Authentication (try to get 403 for some endpoints)
+* Плохие респонс коды в апи-сообщениях
+* player/get/all не возвращает role
+* as tests can run in prod, it is good to cleanup all users created during the test
+* I don't see any restrictions in requirements so in my tests Admin can
+* Delete Self, but not sure whether this is expected behavior
+
+High:
+/player/create/ endpoint:
+
+* it is possible to set any gender (not only male or female)
+* it is possible to create 2 users with same screen name
+  Requirements says that ‘password’ must contain latin letters AND numbers  (min 7 max 15 characters), but:
+* it is possible to create password with numbers ONLY
+* it is possible to create password with numbers ONLY
+* it is possible to create password with non-latin letters
+* it is possible to create password with <=6 letters
+* it is possible to create password with 16+ letters
+* 
+Medium:
+* /player/create/ endpoint uses GET method, when it is better to use POST
+* password - in /player/create/ endpoint is optional, better to change it to mandatory
+* it is possible to call /player/get without authentication. Any user can get info about any person by id. 'editor' can
+  be added in query parameter to fix that
+
+Minor:
+
+* it is not possible to /player/create/ a user twice with the same login, but if you submit user with the same login -
+  it returns 200 ok with the response of already created user. Most likely better to return 400(bad request) or 409(
+  conflict) in this scenario
+* lots of fields in /player/create response object returned as null, if we don't show them for security reason - that's
+  fine
+  {
+  "id": 1084848507,
+  "login": "login-auto-J2CX6i",
+  "password": null,
+  "screenName": null,
+  "gender": null,
+  "age": null,
+  "role": null
+  }
+
+List of test scenarios in each of test .java file is added only for convenience, as we don't have Test Management system
+like Jira Zephyr or TestRail or anything similar to store test cases. These lists can be deleted in the future
+especially assuming that IntelliJ's 'Structure' window is capable of showing all tests/methods inside a class.

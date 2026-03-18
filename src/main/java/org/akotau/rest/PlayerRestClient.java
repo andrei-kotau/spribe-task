@@ -39,16 +39,29 @@ public class PlayerRestClient {
                 .build();
     }
 
-    public Response create(String editorLogin, PlayerCreateRequestDto playerCreateDto) {
+    public Response create(String editorLogin, PlayerCreateRequestDto player) {
         var endpoint = String.format("/player/create/%s", editorLogin);
-        var body = jsonHelper.toJson(playerCreateDto);
 
-        return given(getReqSpec())
-                .when()
-                .body(body)
-                .post(endpoint)
+        var request = given(getReqSpec())
+                .queryParam("age", player.getAge())
+                .queryParam("gender", player.getGender())
+                .queryParam("login", player.getLogin())
+                .queryParam("role", player.getRole())
+                .queryParam("screenName", player.getScreenName());
+
+        if (player.getPassword() != null) { // optional field according to swagger
+            request.queryParam("password", player.getPassword());
+        }
+
+        return request.when().get(endpoint)
                 .then()
                 .spec(getRespSpec()).extract().response();
+    }
+
+    public Response delete(String editorLogin, long playerIdToDelete) {
+        var deleteRequestDto = new PlayerDeleteRequestDto();
+        deleteRequestDto.setPlayerId(playerIdToDelete);
+        return delete(editorLogin, deleteRequestDto);
     }
 
     public Response delete(String editorLogin, PlayerDeleteRequestDto deleteDto) {
@@ -73,6 +86,12 @@ public class PlayerRestClient {
                 .patch(endpoint)
                 .then()
                 .spec(getRespSpec()).extract().response();
+    }
+
+    public Response getById(long id) {
+        var getByIdRequestDto = new PlayerGetByPlayerIdRequestDto();
+        getByIdRequestDto.setPlayerId(id);
+        return getById(getByIdRequestDto);
     }
 
     public Response getById(PlayerGetByPlayerIdRequestDto getByIdDto) {

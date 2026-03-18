@@ -1,27 +1,27 @@
 package org.akotau.rest.dto.response;
 
 public class PlayerCreateResponseDto {
-    private long id;
-    private int age;
+    private Long id;
+    private Integer age;
     private String gender;
     private String login;
     private String password;
     private String role;
     private String screenName;
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
 

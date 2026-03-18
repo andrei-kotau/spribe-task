@@ -7,13 +7,13 @@ import java.lang.reflect.Field;
 import java.util.*;
 
 public class SimpleObjectsCompareHelper {
-    private static final Logger log = LoggerFactory.getLogger(SimpleObjectsCompareHelper.class);
+    private final Logger log = LoggerFactory.getLogger(SimpleObjectsCompareHelper.class);
 
-    public static boolean compare(Object expected, Object actual) {
+    public boolean compare(Object expected, Object actual) {
         return compare(expected, actual, Collections.emptySet());
     }
 
-    public static boolean compare(Object expected, Object actual, Set<String> ignoredFields) {
+    public boolean compare(Object expected, Object actual, Set<String> ignoredFields) {
         if (expected == null || actual == null) {
             if (expected != actual) {
                 log.error("One of the objects is null");
@@ -27,7 +27,10 @@ public class SimpleObjectsCompareHelper {
         Map<String, Field> expectedFields = getAllFieldsMap(expected.getClass());
         Map<String, Field> actualFields = getAllFieldsMap(actual.getClass());
 
-        for (String fieldName : expectedFields.keySet()) {
+        Set<String> allFields = expectedFields.size() > actualFields.size() ?
+                expectedFields.keySet() : actualFields.keySet();
+
+        for (String fieldName : allFields) {
             if (ignoredFields.contains(fieldName)) {
                 continue;
             }
@@ -37,6 +40,12 @@ public class SimpleObjectsCompareHelper {
 
             if (actualField == null) {
                 log.error("Field {} not found in actual object", fieldName);
+                isEqual = false;
+                continue;
+            }
+
+            if (expectedField == null) {
+                log.error("Field {} not found in expected object. Add to ignored?", fieldName);
                 isEqual = false;
                 continue;
             }
@@ -60,10 +69,11 @@ public class SimpleObjectsCompareHelper {
             }
         }
 
+        // TODO: log both objects as String ?
         return isEqual;
     }
 
-    private static Map<String, Field> getAllFieldsMap(Class<?> clazz) {
+    private Map<String, Field> getAllFieldsMap(Class<?> clazz) {
         Map<String, Field> fieldMap = new HashMap<>();
 
         while (clazz != null) {

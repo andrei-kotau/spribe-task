@@ -1,17 +1,17 @@
 package org.akotau.rest.dto.response;
 
 public class PlayerItem {
-    private int id;
+    private long id;
     private int age;
     private String gender;
     private String role;
     private String screenName;
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 

@@ -1,21 +1,12 @@
 package org.akotau.rest.dto.request;
 
 public class PlayerCreateRequestDto {
-    private int id;
     private int age;
     private String gender;
     private String role;
     private String screenName;
     private String login;
     private String password;
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public String getScreenName() {
         return screenName;
