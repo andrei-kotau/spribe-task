@@ -10,7 +10,7 @@ Tests paralleled by 'classes'. Right now this value is hardcoded
 (see `<parallel>classes</parallel>` in surefire configuration) but
 can be changed and moved as a separate variable similar to `threadCount`.
 Default thread count is set to 3. This value can be changed by
-changing property `<threadCount>3</threadCount>` in pom.xml. Or via command-line:
+editing `<threadCount>3</threadCount>` in pom.xml. Or via command-line:
 > mvn clean verify -DthreadCount=5
 
 **Configuration**  
@@ -35,7 +35,7 @@ I left only AdminRoleTest without any code because, as per task, it is
 enough to write few positive/negative test cases for each controller -
 which is already done.
 
-Each test class at the top - contains list with test scenarios, this was
+Each test class at the top - contains list with test scenarios, this is
 done just for convenience purpose as I didn't have Test Management system
 like Jira or TestRail to design test cases (or check-lists) in one place.
 
@@ -43,12 +43,13 @@ For some of the tests I use @DataProvider, and for some of them I intentionally
 don't - just to show both approaches in action. For example all negative scenarios
 related to 'password' can be shrunk into single @DataProvider test.
 
-**TODOs And Things To Improve**
-* As far as I understand Allure Report does not automatically
-  capture Log4j logs. So need to implement AllureLogger or TestNG Allure
-  Listener to capture logs (or find possible ready-to-go solutions/libraries online)
+**TODOs And Things To Improve**  
+* Running tests from intellij will show all logs. But as far as I understand 
+  Allure Report does not automatically capture Log4j logs. So need to implement 
+  AllureLogger or TestNG AllureListener to capture logs (or find possible 
+  ready-to-go solutions/libraries online)
 * Add more logs in the framework: when test starts, when api called, when test ends,
-  description for each steps/factory/mapper method etc.
+  description for each step/factory/mapper method etc.
 * Use Allure features to add more information to the report. Add
   Allure annotations like @Description, @Epic, @Feature etc
 * Cover more scenarios with automation
@@ -62,7 +63,7 @@ related to 'password' can be shrunk into single @DataProvider test.
 * it is possible to create 2 users with same 'screen name'
 
 Requirements says that ‘password’ must contain latin letters
-AND numbers  (min 7 max 15 characters), but:
+AND numbers (min 7 max 15 characters), but:
 
 * it is possible to create password with numbers ONLY
 * it is possible to create password with latin letters ONLY
@@ -125,4 +126,3 @@ AND numbers  (min 7 max 15 characters), but:
         "age": null,
         "role": null
       }`
-
