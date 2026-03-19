@@ -44,6 +44,7 @@ Requirements says that ‘password’ must contain latin letters
  in /player/create endpoint and described above
 
 /player/get/all endpoint:
+* returns only last 10 players
 * doesn't return 'role' field for players in response, 'role' 
 should be returned according to swagger. 'login' also absent, but 
 it is not mentioned in swagger. And also I see 'password' field is 

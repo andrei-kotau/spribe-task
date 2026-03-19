@@ -12,6 +12,8 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeSuite;
 
 public class BaseTest {
     /* Private */
@@ -28,15 +30,16 @@ public class BaseTest {
     protected PlayerMapper playerMapper = new PlayerMapper();
     protected SimpleObjectsCompareHelper comparator = new SimpleObjectsCompareHelper();
 
-    public void suiteSetUp() {
-        log.info("Starting - suiteSetUp..");
+    @BeforeSuite
+    public void beforeSuite() {
+        log.info("Starting - beforeSuite..");
         // todo: ensure user with mainSupervisorLogin exists
-        log.info("Finished - suiteSetUp.");
+        log.info("Finished - beforeSuite.");
     }
 
     @AfterSuite
-    public void suiteTearDown() {
-//        log.info("Starting - suiteTearDown..");
+    public void afterSuite() {
+//        log.info("Starting - afterSuite..");
 //        // todo: uncomment on final commit
 //        try {
 //            playerSteps.deleteAllPlayersByScreenNamePrefix(superLogin,
@@ -44,6 +47,6 @@ public class BaseTest {
 //        } catch (Exception e) {
 //            log.error("Unable to cleanup users properly", e);
 //        }
-//        log.info("Finished - suiteTearDown.");
+//        log.info("Finished - afterSuite.");
     }
 }
