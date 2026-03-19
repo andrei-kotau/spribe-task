@@ -13,7 +13,6 @@ import org.akotau.rest.dto.response.PlayerGetAllResponseDto;
 import org.akotau.rest.dto.response.PlayerGetByPlayerIdResponseDto;
 import org.akotau.rest.dto.response.PlayerUpdateResponseDto;
 import org.apache.commons.lang3.StringUtils;
-import org.aspectj.bridge.Constants;
 import org.testng.Assert;
 
 import java.util.Set;
@@ -107,5 +106,4 @@ public class PlayerSteps {
         Assert.assertEquals(mainSupervisor.getRole(), Role.supervisor.name(), invalidRole);
         Assert.assertEquals(mainSupervisor.getLogin(), SystemConstants.MAIN_SUPERVISOR_LOGIN);
     }
-
 }
