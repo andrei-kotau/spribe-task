@@ -39,14 +39,14 @@ public class BaseTest {
 
     @AfterSuite
     public void afterSuite() {
-//        log.info("Starting - afterSuite..");
-//        // todo: uncomment on final commit
-//        try {
-//            playerSteps.deleteAllPlayersByScreenNamePrefix(superLogin,
-//                    SystemConstants.AUTOMATION_USERS_SCREEN_NAME_PREFIX);
-//        } catch (Exception e) {
-//            log.error("Unable to cleanup users properly", e);
-//        }
-//        log.info("Finished - afterSuite.");
+        log.info("Starting - afterSuite..");
+        // todo: uncomment on final commit
+        try {
+            playerSteps.deleteAllPlayersByScreenNamePrefix(superLogin,
+                    SystemConstants.AUTOMATION_USERS_SCREEN_NAME_PREFIX);
+        } catch (Exception e) {
+            log.error("Unable to cleanup users properly", e);
+        }
+        log.info("Finished - afterSuite.");
     }
 }

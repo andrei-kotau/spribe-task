@@ -1,6 +1,12 @@
-**How to run tests**
+**How to run tests**  
+Open git-bash in project's directory and run:
+>mvn clean verify -Dmaven.test.failure.ignore=true
 
-todo - add steps
+mvn allure:serve
+
+Then allure server should start
+Additional commands:
+
 
 **Description**  
 
@@ -90,3 +96,4 @@ security reasons.
 **TODOs and Things to improve**
 * add more logs: when test starts, when api called, when test ends, 
  description for each steps/factory/mapper method etc
+* Add Allure annotations like @Description, @Epic, @Feature etc
