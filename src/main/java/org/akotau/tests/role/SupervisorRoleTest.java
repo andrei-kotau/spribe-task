@@ -24,7 +24,6 @@ public class SupervisorRoleTest extends BaseRoleTest {
 
     private final Set<String> updateIgnoredFields = Set.of("id", "password");
 
-
     @Test(dataProvider = "userAndAdminDataProvider")
     public void supervisorDeletesOtherPlayers(Role role) {
         log.info("Supervisor should be able to delete player with '{}' role", role.name());

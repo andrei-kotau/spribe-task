@@ -2,29 +2,31 @@ package org.akotau.tests.role;
 
 import org.akotau.enums.Role;
 import org.akotau.rest.dto.response.PlayerCreateResponseDto;
-import org.akotau.tests.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+
+import java.util.Set;
 
 import static org.akotau.constants.TestMessages.responseStatusCodeInvalid;
 
 public class UserRoleTest extends BaseRoleTest {
 
     /*
+     * userCannotDeleteSelf
+     * userUpdatesSelf
+     * userCannotUpdateAdmin
+     *
      * userCannotCreateAnotherPlayer -> userCannotCreateAdmin
      *                               -> userCannotCreateSupervisor
      *                               -> userCannotCreateUser
      *
-     * userUpdatesSelf
-     * userCannotUpdateAdmin
-     * userCannotUpdateSupervisor
+     * userCannotDeleteOtherPlayers -> userCannotDeleteAdmin
+     *                                 userCannotDeleteAnotherUser
      *
-     * userCannotDeleteAdmin
+     * Not implemented, but possible in real-world:
      * userCannotDeleteSupervisor
-     * userCannotDeleteAnotherUser
-     * userCannotDeleteSelf
+     * userCannotUpdateSupervisor
      */
 
     private PlayerCreateResponseDto mainUser;
@@ -44,17 +46,27 @@ public class UserRoleTest extends BaseRoleTest {
         Assert.assertEquals(createAdminResponse.statusCode(), 403, responseStatusCodeInvalid);
     }
 
-//    @Test(dataProvider = "allRolesDataProvider")
-//    public void userCannotDeleteAnotherPlayer(Role role) {
-//        log.info("User shouldn't be able to DELETE another player in '{}' role", role.name());
-//        var playerToCreate = playerFactory.getValidUserCreateRequestDto();
-//        playerToCreate.setRole(role.name());
-//
-//        log.info("Creating player with {} role", role);
-//        var createdPlayer = playerClient.create(superLogin, playerToCreate);
-//
-//        log.info("Creating player with {} role", role);
-//        var createAdminResponse = playerClient.delete(, createdPlayer);
-//        Assert.assertEquals(createAdminResponse.statusCode(), 403, responseStatusCodeInvalid);
-//    }
+    @Test(dataProvider = "userAndAdminDataProvider")
+    public void userCannotDeleteOtherPlayers(Role role) {
+        log.info("Player with 'user' role should not be able to delete player with '{}' role", role.name());
+
+        var createdPlayer = playerSteps.createValidPlayer(superLogin, role);
+        playerSteps.getPlayerByIdAndCompareWithExpected(createdPlayer.getId(), createdPlayer, Set.of("id"));
+
+        var deleteResponse = playerClient.delete(mainUser.getLogin(), createdPlayer.getId());
+        Assert.assertEquals(deleteResponse.statusCode(), 403);
+        playerSteps.getPlayerByIdAndCompareWithExpected(createdPlayer.getId(), createdPlayer, Set.of("id"));
+    }
+
+    @Test
+    public void userCannotDeleteSelf() {
+        log.info("Player with 'user' role should not be able to delete itself");
+
+        var user = playerSteps.createValidPlayer(superLogin, Role.user);
+        playerSteps.getPlayerByIdAndCompareWithExpected(user.getId(), user, Set.of("id"));
+
+        var deleteResponse = playerClient.delete(user.getLogin(), user.getId());
+        Assert.assertEquals(deleteResponse.statusCode(), 403);
+        playerSteps.getPlayerByIdAndCompareWithExpected(user.getId(), user, Set.of("id"));
+    }
 }
