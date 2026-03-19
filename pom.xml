@@ -10,6 +10,7 @@
 
     <properties>
         <threadCount>3</threadCount>
+
         <aspectj.version>1.9.21</aspectj.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
@@ -108,7 +109,7 @@
                         -javaagent:${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar
                     </argLine>
                     <suiteXmlFiles>
-                        <suiteXmlFile>src/main/resources/test-suite1.xml</suiteXmlFile>
+                        <suiteXmlFile>src/main/resources/test-suite.xml</suiteXmlFile>
                     </suiteXmlFiles>
                     <parallel>classes</parallel>
                     <threadCount>${threadCount}</threadCount>

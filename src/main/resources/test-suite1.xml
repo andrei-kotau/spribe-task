@@ -1,9 +1,0 @@
-<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
-<suite name="Player API Test Suite">
-    <test name="Player API Test">
-        <classes>
-            <class name="org.akotau.tests.role.UserRoleTest"/>
-<!--            <class name="org.akotau.tests.role.SupervisorRoleTest"/>-->
-        </classes>
-    </test>
-</suite>

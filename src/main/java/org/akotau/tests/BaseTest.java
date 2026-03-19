@@ -12,7 +12,6 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeSuite;
 
 public class BaseTest {
@@ -33,19 +32,22 @@ public class BaseTest {
     @BeforeSuite
     public void beforeSuite() {
         log.info("Starting - beforeSuite..");
-        // todo: ensure user with mainSupervisorLogin exists
+        playerSteps.verifyMainSupervisorExists();
+
         log.info("Finished - beforeSuite.");
     }
 
     @AfterSuite
     public void afterSuite() {
         log.info("Starting - afterSuite..");
-        // todo: uncomment on final commit
         try {
             playerSteps.deleteAllPlayersByScreenNamePrefix(superLogin,
                     SystemConstants.AUTOMATION_USERS_SCREEN_NAME_PREFIX);
         } catch (Exception e) {
             log.error("Unable to cleanup users properly", e);
+            // for example - ping someone in chat to run sql scripts manually
+            // or, optionally - this also can be converted to a separate test,
+            // so that it appears in allure reports
         }
         log.info("Finished - afterSuite.");
     }

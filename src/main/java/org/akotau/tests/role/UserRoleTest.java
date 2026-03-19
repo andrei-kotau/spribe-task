@@ -14,8 +14,6 @@ public class UserRoleTest extends BaseRoleTest {
 
     /*
      * userCannotDeleteSelf
-     * userUpdatesSelf
-     * userCannotUpdateAdmin
      *
      * userCannotCreateAnotherPlayer -> userCannotCreateAdmin
      *                               -> userCannotCreateSupervisor
@@ -24,9 +22,11 @@ public class UserRoleTest extends BaseRoleTest {
      * userCannotDeleteOtherPlayers -> userCannotDeleteAdmin
      *                                 userCannotDeleteAnotherUser
      *
-     * Not implemented, but possible in real-world:
+     * Not implemented in scope of test task, but valid:
      * userCannotDeleteSupervisor
      * userCannotUpdateSupervisor
+     * userUpdatesSelf
+     * userCannotUpdateAdmin
      */
 
     private PlayerCreateResponseDto mainUser;

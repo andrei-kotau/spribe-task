@@ -2,6 +2,7 @@ package org.akotau.steps;
 
 import io.restassured.response.Response;
 import org.akotau.configuration.SpribeConfiguration;
+import org.akotau.constants.SystemConstants;
 import org.akotau.enums.Role;
 import org.akotau.factories.PlayerFactory;
 import org.akotau.helpers.SimpleObjectsCompareHelper;
@@ -12,6 +13,7 @@ import org.akotau.rest.dto.response.PlayerGetAllResponseDto;
 import org.akotau.rest.dto.response.PlayerGetByPlayerIdResponseDto;
 import org.akotau.rest.dto.response.PlayerUpdateResponseDto;
 import org.apache.commons.lang3.StringUtils;
+import org.aspectj.bridge.Constants;
 import org.testng.Assert;
 
 import java.util.Set;
@@ -97,5 +99,13 @@ public class PlayerSteps {
         }
     }
 
+    public void verifyMainSupervisorExists() {
+        var mainSupervisorResponse = playerClient.getById(1);
+        Assert.assertEquals(mainSupervisorResponse.statusCode(), 200, responseStatusCodeInvalid);
+
+        var mainSupervisor = mainSupervisorResponse.as(PlayerGetByPlayerIdResponseDto.class);
+        Assert.assertEquals(mainSupervisor.getRole(), Role.supervisor.name(), invalidRole);
+        Assert.assertEquals(mainSupervisor.getLogin(), SystemConstants.MAIN_SUPERVISOR_LOGIN);
+    }
 
 }

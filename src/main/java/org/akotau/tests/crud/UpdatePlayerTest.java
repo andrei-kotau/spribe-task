@@ -196,5 +196,4 @@ public class UpdatePlayerTest extends BaseTest {
         var updateResponse = playerClient.update(superLogin, createdUser.getId(), updateUserRequestDto);
         Assert.assertEquals(updateResponse.statusCode(), 400, responseStatusCodeInvalid);
     }
-
 }

@@ -15,7 +15,7 @@ public class SupervisorRoleTest extends BaseRoleTest {
      * supervisorDeletesOtherPlayers    -> supervisorDeletesUser
      *                                  -> supervisorDeletesAdmin
      *
-     * Not implemented, but possible in real-world:
+     * Not implemented in scope of test task, but valid:
      * supervisorCannotDeleteAnotherSupervisor
      * supervisorCannotDeleteSelf
      * supervisorCreatesSupervisor

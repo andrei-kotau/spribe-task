@@ -1,14 +1,27 @@
-**How to run tests**  
-Open git-bash in project's directory and run:
->mvn clean verify -Dmaven.test.failure.ignore=true
+**How To Run Tests**  
+Open Git-Bash in project's directory and run:
+>mvn clean verify
 
-mvn allure:serve
+To start Allure server and open reports in browser:
+>mvn allure:serve
 
-Then allure server should start
-Additional commands:
+**Multithreading**  
+Tests paralleled by 'classes'. Right now this value is hardcoded
+(see `<parallel>classes</parallel>` in surefire configuration) but 
+can be changed and moved as a separate variable similar to `threadCount`.
+Default thread count is set to 3. This value can be changed by 
+changing property `<threadCount>3</threadCount>` in pom.xml. Or via command-line:
+> mvn clean verify -DthreadCount=2
 
+**Configuration**  
+In 'resources' you can find .json configuration file. One config file per
+environment. Filename pattern is following:
+> {environment}-test-settings.json
 
-**Description**  
+For details go to `SpribeConfiguration` class. Also, there are some comments 
+in `overrideAnyTestSettingsWithEnvVariables` class.
+
+**Tests Description**  
 
 CreatePlayerTest - covers 'create' endpoint  
 GetPlayerTest - covers 'get' and 'getAll' endpoints  
@@ -25,6 +38,10 @@ which is already done.
 Each test class at the top - contains list with test scenarios, this was
 done just for convenience purpose as I didn't have Test Management system
 like Jira or TestRail to design test cases (or check-lists) in one place.
+
+For some of the tests I use  @DataProvider, and for some of them I intentionally 
+don't - just to show both approaches in action. For example all negative scenarios
+related to 'password' can be shrunk into single @DataProvider test.
 
 **Bugs/Issues Found:**
 
@@ -81,8 +98,8 @@ security reasons.
   to understand what went wrong
 * lots of fields in /player/create response object returned as null, if 
   we don't show them for security reason - that's
-    fine, otherwise - worth fixing:
-    {
+    fine, otherwise - worth fixing. Response example:
+`    {
     "id": 1084848507,
       "login": "login-auto-J2CX6i",
       "password": null,
@@ -90,10 +107,11 @@ security reasons.
       "gender": null,
       "age": null,
       "role": null
-    }
+    }`
 
 
-**TODOs and Things to improve**
-* add more logs: when test starts, when api called, when test ends, 
+**TODOs And Things To Improve**
+* Add more logs: when test starts, when api called, when test ends, 
  description for each steps/factory/mapper method etc
 * Add Allure annotations like @Description, @Epic, @Feature etc
+* Cover more scenarios with automation

@@ -9,4 +9,5 @@ public class TestMessages {
     public static String passwordNotChanged = "Expect password to be changed";
     public static String createdPlayerNotFound = "Created player not found";
     public static String responseBodyShouldBeEmpty = "Expect response body to be empty";
+    public static String invalidRole = "Invalid role";
 }
