@@ -1,4 +1,7 @@
-**How To Run Tests**  
+**Info**
+Task description is located in task-description.txt
+
+**How To Run Tests**
 Open Git-Bash in project's directory and run:
 > mvn clean verify
 

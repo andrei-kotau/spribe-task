@@ -1,0 +1,21 @@
+Task:
+Cover public API with basic test scenarios
+
+Stack:
+Java 11+, testNG (use Assertions from testNG only), RestAssured
+
+DON'T USE:
+Lombok, AssertJ, BDD solutions
+
+Assignment:
+Write a framework for app testing.
+Write a few positive and a few negative autotests for each controller.
+Find possible bugs. Cover critical ones with autotests.
+Make tests run in 3 threads.
+Tests should be written as if you're working with a production system, where every change is costly and risky.
+Upload the project to a public Git repository and provide the link.
+
+Additional:
+*Add Allure
+**Add logging
+***Add framework configuration (app URL, thread count, etc.)
